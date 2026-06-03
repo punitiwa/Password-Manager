@@ -24,7 +24,10 @@ create table if not exists public.passwords (
   updated_at          timestamptz default now()
 );
 
--- Disable RLS for personal single-user use
--- (passwords are encrypted client-side anyway)
+-- Disable RLS (personal single-user tool; passwords are encrypted client-side)
 alter table public.settings  disable row level security;
 alter table public.passwords disable row level security;
+
+-- Grant full access to anon and authenticated roles
+grant all on public.settings  to anon, authenticated;
+grant all on public.passwords to anon, authenticated;
